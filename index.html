@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nicole Cheng Kee — e-Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --gold:#C9A84C;--gold-light:#E8C97A;
+  --gd:#1A3A2A;--gm:#2D5A3D;--gl:#4A8C5C;--gp:#A8D5B5;
+  --cream:#FAF7F0;--td:#1A2018;--tm:#3A4A3A;--tl:#6A7A6A;
+  --border:rgba(74,140,92,.15);--shadow:0 4px 24px rgba(26,58,42,.10);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--td);line-height:1.7;overflow-x:hidden}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:100;background:var(--gd);display:flex;align-items:center;justify-content:space-between;padding:0 clamp(1rem,4vw,3rem);height:60px;box-shadow:0 2px 12px rgba(0,0,0,.25)}
+.nav-brand{font-family:'Playfair Display',serif;color:var(--gold);font-size:1.1rem;letter-spacing:.04em;text-decoration:none;white-space:nowrap;background:none;border:none;cursor:pointer;padding:0}
+.nav-links{display:flex;gap:clamp(.5rem,1.5vw,1.8rem);list-style:none}
+.nav-link{color:var(--gp);text-decoration:none;font-size:.78rem;font-weight:500;letter-spacing:.07em;text-transform:uppercase;transition:color .2s;white-space:nowrap;cursor:pointer;background:none;border:none;padding:0;font-family:'DM Sans',sans-serif}
+.nav-link:hover{color:var(--gold-light)}
+
+/* HERO */
+#home{min-height:100vh;background:linear-gradient(150deg,var(--gd) 0%,var(--gm) 55%,var(--gl) 100%);display:flex;align-items:center;padding:clamp(3rem,8vw,6rem) clamp(1.5rem,6vw,5rem);position:relative;overflow:hidden}
+#home::before{content:'';position:absolute;inset:0;opacity:.4;background-image:radial-gradient(circle,rgba(168,213,181,.15) 1px,transparent 1px);background-size:28px 28px}
+.hero-content{position:relative;max-width:700px}
+.hero-eyebrow{display:inline-block;background:var(--gold);color:var(--gd);font-size:.7rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:4px 14px;border-radius:2px;margin-bottom:1.4rem}
+.hero-name{font-family:'Playfair Display',serif;font-size:clamp(2.6rem,6vw,4.8rem);font-weight:900;color:#fff;line-height:1.05;margin-bottom:.4rem}
+.hero-prog{font-family:'Playfair Display',serif;color:var(--gold-light);font-size:clamp(1rem,2.2vw,1.4rem);font-weight:700;margin-bottom:1.8rem}
+.hero-intro{color:var(--gp);font-size:.96rem;max-width:580px;line-height:1.8;margin-bottom:2rem}
+.hero-meta{display:flex;flex-wrap:wrap;gap:.8rem}
+.meta-pill{background:rgba(255,255,255,.08);border:1px solid rgba(201,168,76,.3);color:var(--gold-light);font-size:.75rem;font-weight:500;letter-spacing:.06em;padding:5px 14px;border-radius:20px;text-transform:uppercase}
+.sdg-badge{margin-top:2.4rem;padding:1rem 1.4rem;background:rgba(255,255,255,.06);border-left:3px solid var(--gold);border-radius:0 6px 6px 0;max-width:520px}
+.sdg-badge-label{font-size:.65rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:.35rem}
+.sdg-badge-text{color:rgba(255,255,255,.85);font-size:.88rem;line-height:1.65}
+
+/* SECTIONS */
+section{padding:clamp(3.5rem,7vw,6rem) clamp(1.5rem,6vw,5rem);scroll-margin-top:60px}
+.sec-header{display:flex;align-items:baseline;gap:1rem;margin-bottom:3rem}
+.sec-num{font-family:'Playfair Display',serif;font-size:4rem;font-weight:900;color:var(--gp);line-height:1;opacity:.35;user-select:none}
+.sec-title{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:700;color:var(--gd);line-height:1.15}
+.sec-line{width:40px;height:3px;background:var(--gold);margin-top:.5rem;border-radius:2px}
+
+/* CARDS */
+.cards-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:2rem}
+.card{background:#fff;border-radius:12px;overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--border);display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s}
+.card:hover{transform:translateY(-4px);box-shadow:0 12px 36px rgba(26,58,42,.16)}
+
+/* VIDEO PANEL */
+.vid-panel{background:var(--gd);padding:1.4rem 1.5rem;display:flex;flex-direction:column;gap:.9rem}
+.vid-info{display:flex;align-items:center;gap:.75rem}
+.vid-icon{width:42px;height:42px;background:#FF0000;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.vid-icon svg{margin-left:3px}
+.vid-meta{flex:1;min-width:0}
+.vid-meta-label{font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(168,213,181,.7);font-weight:700;margin-bottom:.15rem}
+.vid-meta-title{font-size:.88rem;font-weight:600;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.btn-yt{display:inline-flex;align-items:center;gap:.5rem;background:#FF0000;color:#fff;text-decoration:none;font-size:.82rem;font-weight:700;padding:10px 20px;border-radius:7px;letter-spacing:.03em;transition:background .2s,transform .15s;align-self:flex-start}
+.btn-yt:hover{background:#cc0000;transform:scale(1.03)}
+.btn-yt svg{flex-shrink:0}
+
+/* CARD BODY */
+.card-body{padding:1.5rem;flex:1;display:flex;flex-direction:column}
+.card-tag{display:inline-block;background:var(--gp);color:var(--gd);font-size:.65rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:3px 10px;border-radius:3px;margin-bottom:.75rem;align-self:flex-start}
+.card-title{font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:700;color:var(--gd);margin-bottom:.5rem;line-height:1.3}
+.card-desc{font-size:.85rem;color:var(--tm);margin-bottom:1rem;line-height:1.65}
+.card-refl{background:linear-gradient(135deg,rgba(74,140,92,.07),rgba(168,213,181,.12));border-left:3px solid var(--gl);border-radius:0 6px 6px 0;padding:.85rem 1rem;margin-top:auto}
+.card-refl-lbl{font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gl);font-weight:700;margin-bottom:.35rem}
+.card-refl p{font-size:.82rem;color:var(--tm);line-height:1.7}
+.card-prob{font-size:.82rem;color:var(--tl);margin-bottom:.9rem;line-height:1.65}
+.card-prob strong{color:var(--gd);font-weight:600;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;display:block;margin-bottom:.25rem}
+.card-actions{display:flex;gap:.7rem;margin-top:1rem;flex-wrap:wrap}
+.btn-gh{display:inline-flex;align-items:center;gap:.5rem;background:var(--gd);color:#fff;text-decoration:none;font-size:.8rem;font-weight:600;padding:8px 18px;border-radius:6px;letter-spacing:.04em;transition:background .2s}
+.btn-gh:hover{background:var(--gl)}
+
+/* REFLECTION SECTION */
+#reflection{background:var(--gd)}
+#reflection .sec-num{color:rgba(255,255,255,.08);opacity:1}
+#reflection .sec-title{color:var(--gold-light)}
+#reflection .sec-line{background:var(--gold)}
+.refl-prose{max-width:720px;color:rgba(255,255,255,.82);font-size:1rem;line-height:1.9;padding-left:1.5rem;border-left:3px solid var(--gold)}
+
+/* SKILLS */
+#skills{background:#F0F5F1}
+.skills-grid{display:flex;flex-wrap:wrap;gap:.75rem}
+.skill-chip{background:#fff;border:1.5px solid var(--border);color:var(--gm);font-size:.82rem;font-weight:600;padding:8px 18px;border-radius:30px;letter-spacing:.04em;box-shadow:0 2px 6px rgba(26,58,42,.07);transition:background .2s,color .2s,border-color .2s;cursor:default}
+.skill-chip:hover{background:var(--gd);color:var(--gp);border-color:var(--gd)}
+
+/* RESOURCES */
+.resources-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:1.2rem}
+.resource-item{background:#fff;border:1px solid var(--border);border-radius:10px;padding:1.2rem 1.4rem;display:flex;align-items:flex-start;gap:1rem;box-shadow:0 2px 10px rgba(26,58,42,.06);transition:box-shadow .2s;text-decoration:none}
+.resource-item:hover{box-shadow:0 6px 20px rgba(26,58,42,.13)}
+.res-icon{width:38px;height:38px;background:var(--gp);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:1.1rem}
+.res-name{font-weight:600;font-size:.9rem;color:var(--gd);display:block;margin-bottom:.2rem}
+.res-url{font-size:.75rem;color:var(--gl);word-break:break-all}
+
+/* FOOTER */
+footer{background:var(--gd);padding:2.5rem clamp(1.5rem,6vw,5rem);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem}
+.footer-name{font-family:'Playfair Display',serif;color:var(--gold);font-size:1.1rem;font-weight:700}
+.footer-meta{font-size:.78rem;color:var(--gp);letter-spacing:.05em}
+.footer-yr{font-size:.78rem;color:rgba(168,213,181,.4)}
+
+/* RESPONSIVE */
+@media(max-width:600px){
+  .nav-links{gap:.4rem}
+  .nav-link{font-size:.65rem;letter-spacing:.04em}
+  .sec-num{font-size:2.8rem}
+}
+
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+.hero-content>*{animation:fadeUp .65s ease both}
+.hero-content>*:nth-child(1){animation-delay:.05s}
+.hero-content>*:nth-child(2){animation-delay:.15s}
+.hero-content>*:nth-child(3){animation-delay:.25s}
+.hero-content>*:nth-child(4){animation-delay:.35s}
+.hero-content>*:nth-child(5){animation-delay:.45s}
+.hero-content>*:nth-child(6){animation-delay:.55s}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <button class="nav-brand" onclick="navTo('home')">Nicole Cheng Kee</button>
+  <ul class="nav-links">
+    <li><button class="nav-link" onclick="navTo('home')">Home</button></li>
+    <li><button class="nav-link" onclick="navTo('labs')">Labs</button></li>
+    <li><button class="nav-link" onclick="navTo('projects')">Projects</button></li>
+    <li><button class="nav-link" onclick="navTo('reflection')">Reflection</button></li>
+    <li><button class="nav-link" onclick="navTo('skills')">Skills</button></li>
+    <li><button class="nav-link" onclick="navTo('resources')">Resources</button></li>
+  </ul>
+</nav>
+
+<!-- HOME -->
+<div id="home" style="scroll-margin-top:60px;min-height:100vh;background:linear-gradient(150deg,#1A3A2A 0%,#2D5A3D 55%,#4A8C5C 100%);display:flex;align-items:center;padding:clamp(3rem,8vw,6rem) clamp(1.5rem,6vw,5rem);position:relative;overflow:hidden">
+  <div class="hero-content">
+    <span class="hero-eyebrow">e-Portfolio · Software Engineering</span>
+    <h1 class="hero-name">Nicole<br>Cheng Kee</h1>
+    <p class="hero-prog">Android &amp; Mobile Development</p>
+    <p class="hero-intro">I am a Software Engineering student passionate about building meaningful mobile applications using modern Android development tools. Throughout this course, I have gained hands-on experience designing and developing apps with Kotlin, Jetpack Compose, and various Android Jetpack libraries. This portfolio showcases my growth from building basic UI layouts to implementing full-featured apps with local persistence, cloud integration, and external APIs.</p>
+    <div class="hero-meta">
+      <span class="meta-pill">A210135</span>
+      <span class="meta-pill">Software Engineering</span>
+      <span class="meta-pill">Dr Nazatul</span>
+    </div>
+    <div class="sdg-badge">
+      <div class="sdg-badge-label">🎯 SDG Alignment</div>
+      <p class="sdg-badge-text"><strong>SDG 1 — No Poverty.</strong> Technology-driven job-tracking apps like Joblio can empower job seekers from low-income backgrounds to stay organised and increase their chances of securing employment.</p>
+    </div>
+  </div>
+</div>
+
+<!-- LABS -->
+<section id="labs">
+  <div class="sec-header">
+    <span class="sec-num">01</span>
+    <div><h2 class="sec-title">Laboratory Work</h2><div class="sec-line"></div></div>
+  </div>
+  <div class="cards-grid">
+
+    <!-- Lab 1 -->
+    <article class="card">
+      <div class="vid-panel">
+        <div class="vid-info">
+          <div class="vid-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M8 5v14l11-7z"/></svg></div>
+          <div class="vid-meta">
+            <div class="vid-meta-label">YouTube Video</div>
+            <div class="vid-meta-title">Lab 1 — UI Design Demo</div>
+          </div>
+        </div>
+        <a class="btn-yt" href="https://youtu.be/yQcQgYImcIM" target="_blank" rel="noopener noreferrer">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M8 5v14l11-7z"/></svg>
+          Watch on YouTube
+        </a>
+      </div>
+      <div class="card-body">
+        <span class="card-tag">Lab 1</span>
+        <h3 class="card-title">User Interface Design</h3>
+        <p class="card-desc">Introduction to Jetpack Compose layouts, typography, and visual hierarchy in Android development.</p>
+        <div class="card-refl">
+          <div class="card-refl-lbl">Reflection</div>
+          <p>In this lab, I learned how to design Android user interfaces using Jetpack Compose, focusing on layouts, typography, and visual hierarchy. It was my first hands-on experience translating wireframe ideas into actual composable screens. I gained confidence in using Column, Row, and Box to structure UI components cleanly.</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- Lab 2 -->
+    <article class="card">
+      <div class="vid-panel">
+        <div class="vid-info">
+          <div class="vid-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M8 5v14l11-7z"/></svg></div>
+          <div class="vid-meta">
+            <div class="vid-meta-label">YouTube Video</div>
+            <div class="vid-meta-title">Lab 2 — Interaction &amp; State Demo</div>
+          </div>
+        </div>
+        <a class="btn-yt" href="https://youtu.be/7RaeEAp17Vc" target="_blank" rel="noopener noreferrer">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M8 5v14l11-7z"/></svg>
+          Watch on YouTube
+        </a>
+      </div>
+      <div class="card-body">
+        <span class="card-tag">Lab 2</span>
+        <h3 class="card-title">Interaction &amp; State</h3>
+        <p class="card-desc">Handling user interactions — button clicks, text input fields, and reactive state management.</p>
+        <div class="card-refl">
+          <div class="card-refl-lbl">Reflection</div>
+          <p>This lab introduced me to handling user interactions such as button clicks, input fields, and state management in Jetpack Compose. I learned how <code>remember</code> and <code>mutableStateOf</code> work together to make the UI reactive to user actions. It helped me understand the declarative programming model that underpins modern Android development.</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- Lab 3 -->
+    <article class="card">
+      <div class="vid-panel">
+        <div class="vid-info">
+          <div class="vid-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M8 5v14l11-7z"/></svg></div>
+          <div class="vid-meta">
+            <div class="vid-meta-label">YouTube Video</div>
+            <div class="vid-meta-title">Lab 3 — Material Design 3 Demo</div>
+          </div>
+        </div>
+        <a class="btn-yt" href="https://youtu.be/NNnAexBHG00" target="_blank" rel="noopener noreferrer">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M8 5v14l11-7z"/></svg>
+          Watch on YouTube
+        </a>
+      </div>
+      <div class="card-body">
+        <span class="card-tag">Lab 3</span>
+        <h3 class="card-title">Material Design 3</h3>
+        <p class="card-desc">Applying Material Design 3 principles — theming, colour schemes, and polished component guidelines.</p>
+        <div class="card-refl">
+          <div class="card-refl-lbl">Reflection</div>
+          <p>Lab 3 deepened my understanding of Material Design 3 principles, including theming, color schemes, and component guidelines. I applied Material components such as TopAppBar, Card, and FloatingActionButton to create a polished and consistent UI. This lab taught me how good design standards directly improve the user experience.</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- Lab 4 -->
+    <article class="card">
+      <div class="vid-panel">
+        <div class="vid-info">
+          <div class="vid-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M8 5v14l11-7z"/></svg></div>
+          <div class="vid-meta">
+            <div class="vid-meta-label">YouTube Video</div>
+            <div class="vid-meta-title">Lab 4 — Jetpack Navigation Demo</div>
+          </div>
+        </div>
+        <a class="btn-yt" href="https://youtu.be/d5IW-rh7rGI" target="_blank" rel="noopener noreferrer">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M8 5v14l11-7z"/></svg>
+          Watch on YouTube
+        </a>
+      </div>
+      <div class="card-body">
+        <span class="card-tag">Lab 4</span>
+        <h3 class="card-title">Jetpack Navigation</h3>
+        <p class="card-desc">Multi-screen navigation with NavHost, route definitions, argument passing, and back-stack management.</p>
+        <div class="card-refl">
+          <div class="card-refl-lbl">Reflection</div>
+          <p>In this lab, I implemented multi-screen navigation using the Jetpack Navigation Component, learning how to pass arguments between destinations and manage the back stack. Setting up a NavHost and defining routes made the app feel complete and user-friendly. This was a key stepping stone towards building a real, multi-featured application.</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- Lab 5 -->
+    <article class="card">
+      <div class="vid-panel">
+        <div class="vid-info">
+          <div class="vid-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M8 5v14l11-7z"/></svg></div>
+          <div class="vid-meta">
+            <div class="vid-meta-label">YouTube Video</div>
+            <div class="vid-meta-title">Lab 5 — Room Database Demo</div>
+          </div>
+        </div>
+        <a class="btn-yt" href="https://youtu.be/TS1qK0xWLks" target="_blank" rel="noopener noreferrer">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M8 5v14l11-7z"/></svg>
+          Watch on YouTube
+        </a>
+      </div>
+      <div class="card-body">
+        <span class="card-tag">Lab 5</span>
+        <h3 class="card-title">Room Database</h3>
+        <p class="card-desc">Local data persistence using Room — Entities, DAOs, ViewModels, and LiveData for clean architecture.</p>
+        <div class="card-refl">
+          <div class="card-refl-lbl">Reflection</div>
+          <p>Lab 5 introduced me to Room, Android's local database library, where I learned to define Entities, DAOs, and a Database class to persist data across app sessions. I practised writing queries and integrating Room with a ViewModel and LiveData for a clean architecture approach. This lab gave me the foundation I needed to build data-driven apps like Joblio.</p>
+        </div>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" style="background:#F0F5F1">
+  <div class="sec-header">
+    <span class="sec-num">02</span>
+    <div><h2 class="sec-title">Projects</h2><div class="sec-line"></div></div>
+  </div>
+  <div class="cards-grid">
+
+    <!-- Project 1 -->
+    <article class="card">
+      <div class="vid-panel">
+        <div class="vid-info">
+          <div class="vid-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M8 5v14l11-7z"/></svg></div>
+          <div class="vid-meta">
+            <div class="vid-meta-label">YouTube Video</div>
+            <div class="vid-meta-title">Project 1 — Joblio VSR</div>
+          </div>
+        </div>
+        <a class="btn-yt" href="https://youtu.be/P8G1RNVDXvA" target="_blank" rel="noopener noreferrer">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M8 5v14l11-7z"/></svg>
+          Watch on YouTube
+        </a>
+      </div>
+      <div class="card-body">
+        <span class="card-tag">Project 1</span>
+        <h3 class="card-title">Joblio — Job Tracker App</h3>
+        <div class="card-prob">
+          <strong>Problem Statement</strong>
+          Job seekers often struggle to keep track of the many positions they apply for, leading to missed follow-ups and disorganisation. Joblio provides a centralised, locally-stored solution for users to log and manage all their job applications in one place.
+        </div>
+        <div class="card-actions">
+          <a class="btn-gh" href="https://github.com/1NicoleCheng1/A210135_NICOLECHENGKEE_DRNAZATUL_PROJECT1" target="_blank" rel="noopener noreferrer">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.295 24 12c0-6.63-5.37-12-12-12"/></svg>
+            View on GitHub
+          </a>
+        </div>
+        <div class="card-refl" style="margin-top:1rem">
+          <div class="card-refl-lbl">Lessons Learned</div>
+          <p>Building Joblio's navigation structure taught me how to architect a multi-screen app with smooth transitions and proper back-stack management. I learned the importance of separating UI logic from data logic using ViewModel. This project also reinforced best practices for structuring a Kotlin-based Android project for scalability.</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- Project 2 -->
+    <article class="card">
+      <div class="vid-panel">
+        <div class="vid-info">
+          <div class="vid-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M8 5v14l11-7z"/></svg></div>
+          <div class="vid-meta">
+            <div class="vid-meta-label">YouTube Video</div>
+            <div class="vid-meta-title">Project 2 — Joblio Enhanced VSR</div>
+          </div>
+        </div>
+        <a class="btn-yt" href="https://youtu.be/a8tMyKSFxAo" target="_blank" rel="noopener noreferrer">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M8 5v14l11-7z"/></svg>
+          Watch on YouTube
+        </a>
+      </div>
+      <div class="card-body">
+        <span class="card-tag">Project 2</span>
+        <h3 class="card-title">Joblio — Cloud &amp; API Edition</h3>
+        <div class="card-prob">
+          <strong>Problem Statement</strong>
+          The first version of Joblio lacked persistent and cloud-backed storage, meaning data could be lost if the app was uninstalled. The enhanced Joblio integrates Room for local persistence, a REST API for job listings, device sensors, and Firebase for cloud synchronisation.
+        </div>
+        <div class="card-actions">
+          <a class="btn-gh" href="https://github.com/1NicoleCheng1/A210135_NICOLECHENGKEE_DRNAZATUL_PROJECT2" target="_blank" rel="noopener noreferrer">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.295 24 12c0-6.63-5.37-12-12-12"/></svg>
+            View on GitHub
+          </a>
+        </div>
+        <div class="card-refl" style="margin-top:1rem">
+          <div class="card-refl-lbl">Lessons Learned</div>
+          <p>Integrating Room Entities with Firebase Firestore taught me how to handle both offline and online data gracefully using a Repository pattern. Working with Retrofit for API calls helped me understand asynchronous programming with Kotlin Coroutines. I also learned how sensors can add contextual intelligence to an app, making it more interactive and responsive to the user's environment.</p>
+        </div>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- REFLECTION -->
+<section id="reflection">
+  <div class="sec-header">
+    <span class="sec-num">03</span>
+    <div><h2 class="sec-title">Learning Journey</h2><div class="sec-line"></div></div>
+  </div>
+  <blockquote class="refl-prose">
+    This course has been a transformative journey — from writing my first composable function to building a full-stack Android application with cloud, API, and database integration. Each lab built progressively on the last, giving me a structured path to understanding modern Android architecture. Working on Joblio across both projects helped me connect theory to real-world application development, especially around data persistence and user-centred design. I now feel confident taking on Android development projects independently and am excited to continue growing my skills beyond this course.
+  </blockquote>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="sec-header">
+    <span class="sec-num">04</span>
+    <div><h2 class="sec-title">Skills &amp; Tech Stack</h2><div class="sec-line"></div></div>
+  </div>
+  <div class="skills-grid">
+    <span class="skill-chip">Kotlin</span>
+    <span class="skill-chip">Jetpack Compose</span>
+    <span class="skill-chip">XML Views</span>
+    <span class="skill-chip">Room Database</span>
+    <span class="skill-chip">Retrofit</span>
+    <span class="skill-chip">Firebase Firestore</span>
+    <span class="skill-chip">Firebase Realtime Database</span>
+    <span class="skill-chip">Jetpack Navigation</span>
+    <span class="skill-chip">ViewModel</span>
+    <span class="skill-chip">LiveData</span>
+    <span class="skill-chip">Kotlin Coroutines</span>
+    <span class="skill-chip">Material Design 3</span>
+    <span class="skill-chip">Android Sensors</span>
+    <span class="skill-chip">CameraX</span>
+  </div>
+</section>
+
+<!-- RESOURCES -->
+<section id="resources" style="background:#F0F5F1">
+  <div class="sec-header">
+    <span class="sec-num">05</span>
+    <div><h2 class="sec-title">Resources</h2><div class="sec-line"></div></div>
+  </div>
+  <div class="resources-list">
+    <a class="resource-item" href="https://developer.android.com/training/data-storage/room" target="_blank" rel="noopener noreferrer">
+      <div class="res-icon">🗄️</div>
+      <div><span class="res-name">Room Database</span><span class="res-url">developer.android.com/training/data-storage/room</span></div>
+    </a>
+    <a class="resource-item" href="https://square.github.io/retrofit/" target="_blank" rel="noopener noreferrer">
+      <div class="res-icon">🔗</div>
+      <div><span class="res-name">Retrofit</span><span class="res-url">square.github.io/retrofit</span></div>
+    </a>
+    <a class="resource-item" href="https://firebase.google.com/docs/firestore" target="_blank" rel="noopener noreferrer">
+      <div class="res-icon">☁️</div>
+      <div><span class="res-name">Firebase Firestore</span><span class="res-url">firebase.google.com/docs/firestore</span></div>
+    </a>
+    <a class="resource-item" href="https://developer.android.com/guide/navigation" target="_blank" rel="noopener noreferrer">
+      <div class="res-icon">🧭</div>
+      <div><span class="res-name">Jetpack Navigation</span><span class="res-url">developer.android.com/guide/navigation</span></div>
+    </a>
+    <a class="resource-item" href="https://m3.material.io/" target="_blank" rel="noopener noreferrer">
+      <div class="res-icon">🎨</div>
+      <div><span class="res-name">Material Design 3</span><span class="res-url">m3.material.io</span></div>
+    </a>
+    <a class="resource-item" href="https://kotlinlang.org/docs/coroutines-overview.html" target="_blank" rel="noopener noreferrer">
+      <div class="res-icon">⚡</div>
+      <div><span class="res-name">Kotlin Coroutines</span><span class="res-url">kotlinlang.org/docs/coroutines-overview.html</span></div>
+    </a>
+    <a class="resource-item" href="https://claude.ai" target="_blank" rel="noopener noreferrer">
+      <div class="res-icon">🤖</div>
+      <div><span class="res-name">AI Assistance — Claude</span><span class="res-url">claude.ai</span></div>
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <p class="footer-name">Nicole Cheng Kee</p>
+    <p class="footer-meta">A210135 &nbsp;·&nbsp; Software Engineering &nbsp;·&nbsp; Dr Nazatul</p>
+  </div>
+  <p class="footer-yr">© 2025</p>
+</footer>
+
+<script>
+  function navTo(id) {
+    if (id === 'home') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+    var target = document.getElementById(id);
+    if (target) {
+      var navH = document.querySelector('nav').offsetHeight;
+      var top = target.getBoundingClientRect().top + window.pageYOffset - navH;
+      window.scrollTo({ top: top, behavior: 'smooth' });
+    }
+  }
+</script>
+</body>
+</html>
